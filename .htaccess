@@ -1,0 +1,19 @@
+RewriteEngine On
+
+# ===== PURANE OJS LINKS -> NAYE SUBDOMAIN (301). Ye sabse upar rahe =====
+# Query string (?x=y) apne aap saath jaati hai.
+RewriteRule ^index\.php/ijeir(/.*)?$  https://ijeir.shimej.com/index.php/ijeir$1 [R=301,L,NE]
+RewriteRule ^index\.php/ijsesr(/.*)?$ https://ijsesr.shimej.com/index.php/ijsesr$1 [R=301,L,NE]
+RewriteRule ^index\.php/ijsssr(/.*)?$ https://ijsssr.com/ [R=301,L]
+# Bina index.php wale (restful) links
+RewriteRule ^ijeir(/.*)?$  https://ijeir.shimej.com/index.php/ijeir$1 [R=301,L,NE]
+RewriteRule ^ijsesr(/.*)?$ https://ijsesr.shimej.com/index.php/ijsesr$1 [R=301,L,NE]
+# Purana site-level OJS page -> naya home
+RewriteRule ^index\.php/index(/.*)?$ / [R=301,L]
+
+# ===== Koi bhi na-mila URL -> 404 page (header/footer ke saath) =====
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ 404.php [L]
+
+Options -Indexes
